@@ -1,0 +1,13 @@
+# Skedarë të sistemit operativ
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dosje të editorëve
+.vscode/
+.idea/
+
+# Skedarë të përkohshëm ose zip
+*.zip
+*.log
+*.tmp

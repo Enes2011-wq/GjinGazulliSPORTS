@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervimi i Terreneve Sportive</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="koka">
+        <div class="kontejneri koka-brenda">
+            <a href="#ballina" class="logo">Gjin Gazulli SPORTS</a>
+            <nav class="menyja">
+                <a href="#terrenet-seksioni">Terrenet</a>
+                <a href="#terminet-seksioni">Terminet</a>
+                <a href="#formulari-seksioni">Shto / Rezervo</a>
+                <a href="#lojtaret-seksioni">Lojtarët</a>
+                <button type="button" id="butoniRoli" class="btn-rol">Roli: Përdorues</button>
+                <a href="php/login.php" class="btn-php">Kyçu (PHP)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="ballina" class="kontejneri">
+        <!-- PJESA KRYESORE + STATISTIKAT -->
+        <section class="hero">
+            <div class="hero-teksti">
+                <span class="etikete">Rezervim i shpejtë dhe i thjeshtë</span>
+                <h1>Rezervimi i Terreneve Sportive</h1>
+                <p>Zgjidhni terrenin për futboll, basketboll, tenis ose volejboll, kontrolloni oraret e lira dhe menaxhoni lojtarët e ekipit tuaj.</p>
+                <div class="hero-butonat">
+                    <a href="#terminet-seksioni" class="btn btn-gjelber">Shiko Terminet</a>
+                    <a href="#formulari-seksioni" class="btn btn-errët">+ Shto Termin të Ri</a>
+                </div>
+            </div>
+
+            <div class="statistikat">
+                <h3>Statistikat e Sistemit</h3>
+                <div class="stat-kutite">
+                    <div class="stat-kuti">
+                        <span>Gjithsej Termine</span>
+                        <strong id="statGjithsej">0</strong>
+                    </div>
+                    <div class="stat-kuti">
+                        <span>Termine të Lira</span>
+                        <strong id="statTeLira" class="ngjyre-gjelber">0</strong>
+                    </div>
+                    <div class="stat-kuti">
+                        <span>Të Rezervuara</span>
+                        <strong id="statTeRezervuara" class="ngjyre-blu">0</strong>
+                    </div>
+                    <div class="stat-kuti">
+                        <span>Totali / Mesatarja</span>
+                        <strong id="statTotali">0 €</strong>
+                        <small id="statMesatarja">Mesatarja: 0 €</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KARTELAT E TERRENEVE -->
+        <section id="terrenet-seksioni" class="seksion">
+            <h2>Terrenet Sportive</h2>
+            <div id="listaTerreneve" class="grid-terrenet"></div>
+        </section>
+
+        <!-- KERKO, FILTRO DHE TABELA E TERMINEVE -->
+        <section id="terminet-seksioni" class="seksion">
+            <div class="seksion-koka">
+                <h2>Orari i Termineve</h2>
+                <button type="button" id="butoniRikthe" class="btn btn-errët btn-vogel">Rikthe të dhënat fillestare</button>
+            </div>
+
+            <div class="filtra-rreshti">
+                <input type="text" id="kutiaKerkimit" placeholder="Kërko sipas terrenit, datës ose rezervuesit...">
+                <select id="filtriSportit">
+                    <option value="Te gjitha">Të gjitha sportet</option>
+                    <option value="Futboll">Futboll</option>
+                    <option value="Basketboll">Basketboll</option>
+                    <option value="Tenis">Tenis</option>
+                    <option value="Volejboll">Volejboll</option>
+                </select>
+                <select id="filtriStatusit">
+                    <option value="Te gjitha">Të gjitha statuset</option>
+                    <option value="I lire">I lirë</option>
+                    <option value="I rezervuar">I rezervuar</option>
+                </select>
+            </div>
+
+            <p id="mesazhiNjoftimit" class="njoftim fshehur"></p>
+
+            <div class="tabela-mbajtesi">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Terreni</th>
+                            <th>Sporti</th>
+                            <th>Data</th>
+                            <th>Ora</th>
+                            <th>Çmimi</th>
+                            <th>Statusi</th>
+                            <th>Rezervuesi</th>
+                            <th>Lojtarë</th>
+                            <th>Veprime</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trupiTabeles"></tbody>
+                </table>
+            </div>
+            <p id="mesazhiBosh" class="teksti-qender fshehur">Nuk u gjet asnjë termin.</p>
+        </section>
+
+        <!-- FORMULARI DHE LOJTARET -->
+        <section id="formulari-seksioni" class="seksion dy-kolona">
+            <div class="karta">
+                <h2 id="titulliFormularit">Shto Termin të Ri</h2>
+                <form id="formulariTerminit" novalidate>
+                    <input type="hidden" id="idNdryshimit" value="">
+
+                    <label for="zgjedhTerrenin">Terreni Sportiv:</label>
+                    <select id="zgjedhTerrenin"></select>
+                    <span class="gabim" id="gabimTerreni"></span>
+
+                    <label for="fushaDates">Data e Terminit:</label>
+                    <input type="date" id="fushaDates">
+                    <span class="gabim" id="gabimData"></span>
+
+                    <label for="fushaOres">Ora e Fillimit:</label>
+                    <input type="time" id="fushaOres">
+                    <span class="gabim" id="gabimOra"></span>
+
+                    <label for="zgjedhStatusin">Statusi:</label>
+                    <select id="zgjedhStatusin">
+                        <option value="I lire">I lirë</option>
+                        <option value="I rezervuar">I rezervuar</option>
+                    </select>
+
+                    <label for="fushaRezervuesit">Emri i Rezervuesit (nëse rezervohet):</label>
+                    <input type="text" id="fushaRezervuesit" placeholder="p.sh. Arben Krasniqi">
+                    <span class="gabim" id="gabimRezervuesi"></span>
+
+                    <div class="butonat-formularit">
+                        <button type="submit" id="butoniRuaj" class="btn btn-gjelber">Ruaj Terminin</button>
+                        <button type="button" id="butoniAnuloNdryshimin" class="btn btn-errët fshehur">Anulo</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="lojtaret-seksioni" class="karta">
+                <h2>Menaxhimi i Lojtarëve</h2>
+                <p class="nentekst">Zgjidhni një termin të rezervuar për të shtuar ose hequr lojtarët.</p>
+
+                <label for="zgjedhTermininLojtareve">Termini i Rezervuar:</label>
+                <select id="zgjedhTermininLojtareve"></select>
+                <p id="infoKapaciteti" class="info-kuti"></p>
+
+                <form id="formulariLojtarit" class="rresht-inline" novalidate>
+                    <input type="text" id="emriLojtaritInput" placeholder="Emri i lojtarit...">
+                    <button type="submit" class="btn btn-gjelber">Shto</button>
+                </form>
+                <span class="gabim" id="gabimLojtari"></span>
+
+                <ul id="listaLojtareve" class="lista-lojtareve"></ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fundi">
+        <div class="kontejneri">
+            <p>© 2026 Rezervimi i Terreneve Sportive — SHML „Gjin Gazulli”.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
